@@ -1,0 +1,12 @@
+{
+  "name": "ABOTA Digital",
+  "short_name": "ABOTA",
+  "description": "Gestão de contribuições coletivas",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4ecd8",
+  "theme_color": "#0d0d0d",
+  "icons": [
+    { "src": "/logo.png", "sizes": "640x616", "type": "image/png" }
+  ]
+}

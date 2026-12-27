@@ -1,0 +1,5 @@
+LOGIN=200 refresh=true
+REFRESH1=200 refresh=true
+REFRESH2_OLD(esperado401)=401
+LOGOUT=200
+REFRESH3_REVOKED(esperado401)=401

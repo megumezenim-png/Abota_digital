@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ABOTA Digital — Design system (preto / pergaminho / verde)
+   Tokens neomórficos adaptados de "desing e logo/login.css"
+   ============================================================ */
+:root {
+  --bg1: #f4ecd8;
+  --bg2: #e8dcc0;
+  --text: #0d0d0d;
+  --muted: #6b6253;
+  --accent: #3BE38B;
+  --s1: #faf6ec;
+  --s2: #e8dcc0;
+  --edge: rgba(255, 255, 255, 0.95);
+  --sd: rgba(0, 0, 0, 0.14);
+  --sl: rgba(255, 255, 255, 0.95);
+  --ring: #d9c9a3;
+  --deco1: #faf6ec;
+  --deco2: #e8dcc0;
+  --glow: rgba(59, 227, 139, 0.45);
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #f4ecd8;
+  background-attachment: fixed;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Tela de login --- */
+.login-app {
+  background: var(--bg1);
+}
+@media (min-width: 768px) {
+  .login-app {
+    box-shadow: 0 30px 80px var(--sd);
+  }
+}
+
+.t-text { color: var(--text); }
+.t-muted { color: var(--muted); }
+.t-accent { color: var(--accent); }
+
+.neo {
+  background: linear-gradient(145deg, var(--s1), var(--s2));
+  box-shadow: 8px 10px 22px var(--sd), -8px -8px 20px var(--sl), inset 0 0 0 1.5px var(--edge);
+}
+.neo-sm {
+  box-shadow: 5px 6px 14px var(--sd), -5px -5px 12px var(--sl), inset 0 0 0 1.5px var(--edge);
+}
+.neo-field {
+  box-shadow: 4px 6px 14px var(--sd), -4px -4px 12px var(--sl), inset 0 0 0 1.5px var(--edge),
+    inset 0 -2px 6px rgba(130, 150, 200, 0.12);
+}
+.neo-field:focus-within {
+  box-shadow: 4px 6px 14px var(--sd), -4px -4px 12px var(--sl), inset 0 0 0 2px var(--accent);
+}
+.neo-field input {
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+.neo-field input::placeholder { color: var(--muted); }
+
+.field {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field:focus-within {
+  border-color: #3BE38B;
+  box-shadow: 0 0 0 4px rgba(59, 227, 139, 0.18);
+}
+.field input {
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+.field input::placeholder { color: var(--muted); }
+.dark .field {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.dark .field input { color: #f4ecd8; }
+
+.btn-login {
+  background: linear-gradient(100deg, #3BE38B 0%, #2fc076 55%, #279a5e 100%);
+  box-shadow: 0 14px 30px var(--glow), inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1.5px rgba(120, 220, 170, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-login:hover { filter: brightness(1.06); }
+.btn-login:active { transform: translateY(1px) scale(0.992); }
+
+.chk {
+  background: linear-gradient(145deg, var(--s1), var(--s2));
+  box-shadow: 3px 4px 8px var(--sd), -3px -3px 8px var(--sl), inset 0 0 0 1.5px var(--edge);
+  transition: background 0.15s;
+}
+.chk svg { opacity: 0; transition: opacity 0.15s; }
+input:checked + .chk {
+  background: linear-gradient(145deg, #3BE38B, #2fc076);
+  box-shadow: 0 6px 14px var(--glow), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+input:checked + .chk svg { opacity: 1; }
+input:focus-visible + .chk { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.deco-ring { background: linear-gradient(145deg, var(--ring), var(--deco2)); }
+.deco-disc {
+  background: linear-gradient(150deg, var(--deco1), var(--deco2));
+  box-shadow: inset 0 0 0 2px var(--edge), 0 0 0 1px var(--ring);
+}
+.deco-blue {
+  background: linear-gradient(150deg, #d0f7e0, #5eeaa0);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 0 0 1px rgba(80, 200, 150, 0.55);
+}
+
+/* ============================================================
+   Loader (3 círculos giratórios)
+   From Uiverse.io by Cobp - https://uiverse.io/Cobp/nice-bullfrog-68
+   MIT License, Copyright (c) Cobp (Fabio Cobb)
+   (classes renomeadas com o prefixo "abota-" para evitar colisões)
+   ============================================================ */
+.abota-loader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  perspective: 780px;
+}
+
+.abota-loader-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  z-index: 10;
+}
+
+.abota-loader-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.abota-loader-inner.abota-loader-one {
+  left: 0%;
+  top: 0%;
+  border-bottom: 3px solid #3BE38B;
+  animation: abota-rotate1 1.15s linear infinite;
+}
+
+.abota-loader-inner.abota-loader-two {
+  right: 0%;
+  top: 0%;
+  border-right: 3px solid #2fc076;
+  animation: abota-rotate2 1.15s 0.1s linear infinite;
+}
+
+.abota-loader-inner.abota-loader-three {
+  right: 0%;
+  bottom: 0%;
+  border-top: 3px solid #b8a878;
+  animation: abota-rotate3 1.15s 0.15s linear infinite;
+}
+
+@keyframes abota-rotate1 {
+  0% { transform: rotateX(45deg) rotateY(-45deg) rotateZ(0deg); }
+  100% { transform: rotateX(45deg) rotateY(-45deg) rotateZ(360deg); }
+}
+@keyframes abota-rotate2 {
+  0% { transform: rotateX(45deg) rotateY(45deg) rotateZ(0deg); }
+  100% { transform: rotateX(45deg) rotateY(45deg) rotateZ(360deg); }
+}
+@keyframes abota-rotate3 {
+  0% { transform: rotateX(-60deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(-60deg) rotateY(0deg) rotateZ(360deg); }
+}
+
+/* ============================================================
+   Tema escuro (classe .dark no <html>)
+   ============================================================ */
+.dark body { background: #0d0d0d; background-attachment: fixed; color: #f4ecd8; }
+.dark .bg-white { background-color: #1a1a1a !important; }
+.dark .bg-brand-50 { background-color: #141414 !important; }
+.dark .bg-brand-100 { background-color: #1a1a1a !important; }
+.dark .bg-brand-200 { background-color: #242424 !important; }
+.dark .text-slate-500 { color: #b8a878 !important; }
+.dark .text-slate-400 { color: #8a7f68 !important; }
+.dark .text-slate-600 { color: #d9c9a3 !important; }
+.dark .text-slate-700 { color: #e8dcc0 !important; }
+.dark .text-slate-900 { color: #f4ecd8 !important; }
+.dark .border { border-color: #2a2a2a !important; }
+.dark .border-t { border-top-color: #2a2a2a !important; }
+.dark .border-b { border-bottom-color: #2a2a2a !important; }
+.dark .border-brand-100 { border-color: #2a2a2a !important; }
+.dark select { background-color: #1a1a1a !important; color: #f4ecd8 !important; }
+.dark input { color: #f4ecd8; }
+.dark input::placeholder { color: #8a7f68; }
+.dark .hover\:bg-brand-50:hover { background-color: #1a1a1a !important; }
+
+/* ============================================================
+   Superfícies sólidas (cartões) e vidro (botões / flutuantes)
+   ============================================================ */
+.glass {
+  background: #faf6ec;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.glass-strong {
+  background: #f4ecd8;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+.glass-float {
+  background: rgba(250, 246, 236, 0.6);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.glass-sidebar {
+  background: #0d0d0d;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark .glass {
+  background: #1a1a1a;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.dark .glass-strong {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.dark .glass-float {
+  background: rgba(20, 20, 20, 0.65);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Tooltip dos gráficos (recharts) com efeito de vidro líquido */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(250, 246, 236, 0.7) !important;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  padding: 10px 14px !important;
+}
+.recharts-tooltip-wrapper .recharts-tooltip-label {
+  margin-bottom: 4px !important;
+}
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(20, 20, 20, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+.dark .recharts-tooltip-wrapper .recharts-tooltip-label {
+  color: #f4ecd8 !important;
+}

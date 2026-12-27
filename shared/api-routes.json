@@ -1,0 +1,64 @@
+{
+  "auth": {
+    "register": "/auth/register",
+    "login": "/auth/login",
+    "me": "/auth/me",
+    "refresh": "/auth/refresh",
+    "logout": "/auth/logout",
+    "logoutAll": "/auth/logout-all",
+    "setup2fa": "/auth/2fa/setup",
+    "enable2fa": "/auth/2fa/enable",
+    "disable2fa": "/auth/2fa/disable",
+    "login2fa": "/auth/2fa/login",
+    "google": "/auth/google",
+    "apple": "/auth/apple",
+    "export": "/auth/export",
+    "delete": "/auth/delete"
+  },
+  "users": {
+    "list": "/users"
+  },
+  "groups": {
+    "list": "/groups",
+    "create": "/groups",
+    "get": "/groups/:id",
+    "update": "/groups/:id",
+    "status": "/groups/:id/status",
+    "members": "/groups/:groupId/members",
+    "cycles": "/groups/:groupId/cycles",
+    "overview": "/groups/:groupId/overview",
+    "acceptRules": "/groups/:groupId/accept-rules",
+    "export": "/groups/:groupId/export"
+  },
+  "members": {
+    "update": "/members/:id",
+    "remove": "/members/:id",
+    "summary": "/members/:id/summary"
+  },
+  "cycles": {
+    "get": "/cycles/:id",
+    "status": "/cycles/:id/status",
+    "autoAssign": "/cycles/:id/auto-assign"
+  },
+  "months": {
+    "beneficiaries": "/months/:cycleMonthId/beneficiaries",
+    "payments": "/months/:cycleMonthId/payments"
+  },
+  "beneficiaries": {
+    "confirm": "/beneficiaries/:id/confirm"
+  },
+  "payments": {
+    "create": "/payments"
+  },
+  "plans": {
+    "list": "/plans",
+    "checkout": "/plans/:id/checkout"
+  },
+  "subscription": {
+    "cancel": "/subscription/cancel",
+    "portal": "/subscription/portal"
+  },
+  "invoices": {
+    "list": "/invoices"
+  }
+}
